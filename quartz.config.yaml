@@ -5,7 +5,7 @@ extends: default
 configuration:
   pageTitle: "Xu's Notes"
   locale: zh-CN
-  baseUrl: xurenda.github.io
+  baseUrl: xus-notes.kingenxrd.workers.dev
   analytics:
     provider: google
     tagId: G-HG2X1LF956

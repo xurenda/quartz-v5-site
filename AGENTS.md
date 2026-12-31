@@ -10,7 +10,7 @@
 
 | 路径 | 角色 | 当前状态 |
 | --- | --- | --- |
-| `/Users/kingen/code/quartz-v5-site` | Quartz v5 站点，后续主战场 | 分支 `v5`，基于官方 Quartz 5.6.0 |
+| `/Users/kingen/code/quartz-v5-site` | Quartz v5 站点，后续主战场 | 分支 `v5`，基于官方 Quartz 5.6.0，线上地址 https://xus-notes.kingenxrd.workers.dev/ |
 | `/Users/kingen/code/xurenda.github.io` | 仍在运行的 Quartz v4 站点 | 分支 `main`，对应 https://xurenda.github.io/ |
 | `/Users/kingen/code/my-notes` | Obsidian 笔记库 | `content` 以 git submodule 引用 https://github.com/xurenda/my-notes |
 | `/Users/kingen/code/quartz-plugins/*` | 三个本地插件 fork | 站点配置指向 GitHub fork 分支，方便 Cloudflare 构建；上游 PR 合并后再切回官方包 |
@@ -50,6 +50,8 @@ Quartz 5 的官方做法是：
 - `quartz.ts`
 - `quartz/styles/custom.scss`
 - `plugins/explorer-overrides/**`
+- `wrangler.jsonc`
+- `.gitmodules`
 - 本说明 `AGENTS.md`
 
 禁止为了省事去改：
@@ -74,7 +76,7 @@ Quartz 5 的官方做法是：
 
 当前站点关键差异：
 
-- 标题 `Xu's Notes`，语言 `zh-CN`，`baseUrl: xurenda.github.io`
+- 标题 `Xu's Notes`，语言 `zh-CN`，`baseUrl: xus-notes.kingenxrd.workers.dev`
 - 日期用 `created`
 - 文件夹页 / 标签页不加「文件夹:」「标签:」前缀
 - Explorer 标题「全部文章」，显示文件数，按文件夹 + 文件名排序
@@ -152,7 +154,8 @@ npx quartz plugin install --latest
 CHOKIDAR_USEPOLLING=true npx quartz build --serve
 ```
 
-对照旧站：https://xurenda.github.io/  
+v5 线上：https://xus-notes.kingenxrd.workers.dev/  
+对照旧站（v4）：https://xurenda.github.io/  
 本地预览：http://localhost:8080/
 
 用户默认不要求用 Chrome 做页面验证。

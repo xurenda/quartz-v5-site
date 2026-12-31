@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# Only site-specific overrides. Defaults come from quartz.config.default.yaml
+# and follow Quartz upgrades automatically.
+extends: default
+configuration:
+  pageTitle: My-Notes
+  locale: zh-CN
+  baseUrl: xurenda.github.io
+  analytics:
+    provider: google
+    tagId: G-HG2X1LF956
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - .git
+    - .github
+    - .trash
+    - README.md
+    - Extra/fonts
+    - Extra/Excalidraw
+    - Extra/Template
+  links:
+    markdownLinkResolution: shortest
+    openLinksInNewTab: true
+    externalLinkIcon: true
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: true
+    rssSlug: rss
+plugins:
+  # Obsidian template
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    options:
+      comments: true
+      highlight: true
+      wikilinks: true
+      callouts: true
+      mermaid: true
+      parseTags: true
+      parseBlockReferences: true
+      enableYouTubeEmbed: true
+      enableVideoEmbed: true
+      foldHeadings: true
+      foldLists: true
+  - source: "@quartz-themes/core"
+    enabled: true
+    options:
+      theme: default
+      mode: both
+  - source: "@quartz-community/obsidian-plugin-excalidraw"
+    enabled: true
+    options:
+      enableInteraction: true
+      darkMode: auto
+      exportPadding: 20
+    order: 50
+  # Site preferences carried over from the v4 site
+  - source: "@quartz-community/created-modified-date"
+    options:
+      defaultDateType: created
+  - source: "@quartz-community/tag-list"
+    enabled: true
+  - source: "@quartz-community/explorer"
+    options:
+      useSavedState: false
+  - source: "@quartz-community/graph"
+    layout:
+      position: right
+      priority: 60
+  - source: "@quartz-community/comments"
+    enabled: true
+    options:
+      provider: giscus
+      options:
+        repo: xurenda/xurenda.github.io
+        repoId: R_kgDOKxbllQ
+        category: Announcements
+        categoryId: DIC_kwDOKxbllc4CqFBv
+        mapping: pathname
+        inputPosition: top
+        lang: zh-CN
+  - source: "@quartz-community/footer"
+    options:
+      links:
+        GitHub: null
+        Discord Community: null
+      message: '本站所有内容均为原创、翻译或转载（转载都已注明原作者的原文链接），原创及翻译文章著作权归本人所有，所有文章以 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">知识共享署名 4.0 国际许可协议</a> 授权，转载请注明出处。'
+layout:
+  byPageType:
+    "404":
+      positions:
+        afterBody: []
+    folder:
+      exclude:
+        - graph
+        - backlinks
+    tag:
+      exclude:
+        - graph
+        - backlinks

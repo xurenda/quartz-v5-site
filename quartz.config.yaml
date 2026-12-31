@@ -3,7 +3,7 @@
 # and follow Quartz upgrades automatically.
 extends: default
 configuration:
-  pageTitle: My-Notes
+  pageTitle: "Xu's Notes"
   locale: zh-CN
   baseUrl: xurenda.github.io
   analytics:
@@ -17,13 +17,13 @@ configuration:
     - .github
     - .trash
     - README.md
-    - Extra/fonts
-    - Extra/Excalidraw
-    - Extra/Template
+    - Extra
+  publishAssets: referenced
   links:
     markdownLinkResolution: shortest
     openLinksInNewTab: true
     externalLinkIcon: true
+    lazyLoad: true
   contentIndex:
     enableSiteMap: true
     enableRSS: true
@@ -59,12 +59,22 @@ plugins:
   - source: "@quartz-community/created-modified-date"
     options:
       defaultDateType: created
+  - source: "@quartz-community/folder-page"
+    options:
+      prefixFolders: false
+  - source: "@quartz-community/tag-page"
+    options:
+      prefixTags: false
   - source: "@quartz-community/tag-list"
     enabled: true
   - source: ../quartz-plugins/explorer
     options:
+      title: 全部文章
       useSavedState: false
       showFileCount: true
+      sort:
+        - folder
+        - name
   - source: ../quartz-plugins/og-image
   - source: "@quartz-community/graph"
     layout:
@@ -82,6 +92,10 @@ plugins:
         mapping: pathname
         inputPosition: top
         lang: zh-CN
+  # Theme CSS loads after custom.scss and forces explorer padding with !important.
+  # This local plugin emits the reset stylesheet after the theme.
+  - source: ./plugins/explorer-overrides
+    enabled: true
   - source: "@quartz-community/footer"
     options:
       links:

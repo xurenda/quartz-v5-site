@@ -2,10 +2,264 @@
 
 // put your custom CSS here!
 
+// 站点标题恢复旧站颜色。主题会把链接色改成紫色。
+.page-title a {
+  color: #284b63;
+}
+
+:root[saved-theme="dark"] .page-title a {
+  color: #7b97aa;
+}
+
 // 桌面宽度下取消 .page 的 max-width，让三栏布局撑满视口；小屏/平板仍沿用默认规则
 @media #{$desktop} {
   .page {
     max-width: none;
     width: 100%;
   }
+}
+
+// 恢复旧站 Explorer 外观。Obsidian 主题会改写 body 上的颜色/字体变量，
+// 并给 tree-item 加上 24px 左内边距和更粗的箭头；这里按 v4 的间距、箭头和配色覆盖。
+.explorer {
+  --secondary: #284b63;
+  --tertiary: #84a59d;
+  --dark: #2b2b2b;
+  --darkgray: #4e4e4e;
+  --gray: #b8b8b8;
+  --lightgray: #e5e5e5;
+  --headerFont: "Schibsted Grotesk", "Schibsted Grotesk Fallback", sans-serif;
+  --bodyFont: "Source Sans Pro", "Source Sans Pro Fallback", sans-serif;
+  font-family: var(--bodyFont);
+  color: var(--darkgray);
+
+  button.desktop-explorer,
+  button.mobile-explorer {
+    position: relative;
+    color: var(--dark);
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .folder-counter {
+      position: absolute;
+      right: 0;
+      margin-left: 0;
+      padding-left: 0;
+      color: var(--dark);
+      font-size: inherit;
+      font-weight: 400;
+      line-height: normal;
+    }
+  }
+
+  .explorer-content {
+    position: relative;
+  }
+
+  .explorer-ul.nav-files-container {
+    padding: 0;
+    // 主题的经典滚动条会占 12px，把文件数往左挤。改回旧站那种悬浮滚动条。
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+  }
+
+  .explorer-scroll-thumb {
+    position: absolute;
+    top: 0;
+    right: 2px;
+    width: 7px;
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--darkgray) 42%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+    z-index: 3;
+
+    &.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  .tree-item-self,
+  .folder-container,
+  a.nav-file-title {
+    padding: 0;
+    padding-inline-start: 0;
+    margin: 0;
+    align-items: center;
+    background-color: transparent;
+    border-radius: 0;
+    line-height: inherit;
+  }
+
+  .folder-container {
+    position: relative;
+    color: var(--secondary);
+    font-family: var(--headerFont);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+    min-height: 1.6rem;
+
+    .folder-title,
+    .folder-button,
+    .folder-button span,
+    a {
+      color: var(--secondary);
+      font-family: var(--headerFont);
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.5rem;
+    }
+
+    // folderClickBehavior=link 会把 button 换成 a；inline-block 会按基线撑出额外行高
+    > div:not(.folder-icon) {
+      display: flex;
+      align-items: center;
+      line-height: 1.5rem;
+    }
+
+    .folder-button {
+      display: inline-flex;
+      align-items: center;
+      height: 1.5rem;
+    }
+
+    &:hover,
+    &:hover .folder-title,
+    &:hover .folder-button,
+    &:hover .folder-button span,
+    &:hover a {
+      color: var(--tertiary);
+    }
+  }
+
+  .folder-icon,
+  .tree-item-icon.collapse-icon {
+    position: static;
+    display: flex;
+    align-items: center;
+    width: auto;
+    height: auto;
+    margin: 0 5px 0 0;
+    margin-inline-start: 0;
+    opacity: 1;
+    color: var(--secondary);
+  }
+
+  .folder-icon > svg,
+  .collapse-icon svg.svg-icon {
+    width: 12px;
+    height: 12px;
+    stroke-width: 2px;
+    color: inherit;
+  }
+
+  .folder-container .folder-counter {
+    position: absolute;
+    right: 0;
+    margin-left: 0;
+    padding-left: 0;
+    color: var(--darkgray);
+    font-family: var(--bodyFont);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .explorer-content .folder-outer > ul,
+  .tree-item-children {
+    margin-left: 6px;
+    margin-inline-start: 6px;
+    padding-left: 0.8rem;
+    padding-inline-start: 0.8rem;
+    border-left: 1px solid var(--lightgray);
+    border-inline-start: 1px solid var(--lightgray);
+  }
+
+  .explorer-content ul li > a,
+  a.nav-file-title {
+    color: var(--dark);
+    opacity: 0.75;
+    font-family: var(--bodyFont);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    padding: 0;
+
+    &.active {
+      opacity: 1;
+      color: var(--tertiary);
+    }
+  }
+}
+
+// 文件夹页 / 标签页恢复旧站的链接色、日期色和标签样式。
+// 主题会把 body 上的 --secondary 改成紫色，这里按旧站配色覆盖列表页。
+.page-listing,
+.breadcrumb-container {
+  --secondary: #284b63;
+  --tertiary: #84a59d;
+  --dark: #2b2b2b;
+  --darkgray: #4e4e4e;
+  --highlight: rgba(143, 159, 169, 0.15);
+}
+
+.breadcrumb-container a {
+  color: var(--secondary);
+}
+
+.page-listing {
+  // 默认列宽 fit-content(8em) 放不下「2026年12月16日」，日期会折成两行。
+  li.section-li > .section {
+    grid-template-columns: max-content minmax(0, 3fr) minmax(0, 1fr);
+  }
+
+  .section .desc a {
+    color: var(--secondary);
+    font-weight: 600;
+
+    &:hover {
+      color: var(--tertiary);
+    }
+  }
+
+  .section .meta {
+    color: var(--darkgray);
+    opacity: 0.6;
+    white-space: nowrap;
+  }
+
+  .section .tag-link {
+    color: var(--secondary);
+    background-color: var(--highlight);
+  }
+}
+
+:root[saved-theme="dark"] .page-listing,
+:root[saved-theme="dark"] .breadcrumb-container {
+  --secondary: #7b97aa;
+  --tertiary: #84a59d;
+  --dark: #ebebec;
+  --darkgray: #d4d4d4;
+  --highlight: rgba(143, 159, 169, 0.15);
+}
+
+:root[saved-theme="dark"] .explorer {
+  --secondary: #7b97aa;
+  --tertiary: #84a59d;
+  --dark: #ebebec;
+  --darkgray: #d4d4d4;
+  --gray: #646464;
+  --lightgray: #393639;
 }

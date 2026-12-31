@@ -1,4 +1,38 @@
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
+import * as ExternalPlugin from "./.quartz/plugins"
+
+// 只从 Explorer 隐藏 drawing 文件夹。页面、嵌入和搜索不受影响。
+// filterFn 只能写在 quartz.ts 里，YAML 表达不了回调。保留默认的 tags 过滤。
+ExternalPlugin.Explorer({
+  filterFn: (node) => node.slugSegment !== "tags" && node.slugSegment !== "drawing",
+  // 笔记 title 不含 001 这类序号，Explorer 改显示文件名，顺序才能和旧站一致。
+  mapFn: (node) => {
+    const item = node as typeof node & {
+      fileSegmentHint?: string
+      data?: { filePath?: string } | null
+    }
+    if (item.isFolder) {
+      item.displayName = item.fileSegmentHint || item.slugSegment || item.displayName
+      return node
+    }
+    const filePath = typeof item.data?.filePath === "string" ? item.data.filePath : ""
+    const base = filePath.split("/").pop()?.replace(/\.[^.]+$/, "")
+    if (base) item.displayName = base
+    return node
+  },
+})
+
+// 文件夹列表按文件路径排序，保留 000/001 序号；title 不含序号时按标题排会乱序。
+ExternalPlugin.FolderPage({
+  sort: (a, b) => {
+    const key = (file: { relativePath?: string; filePath?: string; frontmatter?: { title?: string }; slug?: string }) =>
+      file.relativePath || file.filePath || file.frontmatter?.title || file.slug || ""
+    return key(a).localeCompare(key(b), undefined, {
+      numeric: true,
+      sensitivity: "base",
+    })
+  },
+})
 
 const config = await loadQuartzConfig()
 export default config

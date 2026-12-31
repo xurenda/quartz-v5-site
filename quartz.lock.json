@@ -9,10 +9,11 @@
       "installedAt": "2026-12-31T03:00:55.518Z"
     },
     "explorer": {
-      "source": "../quartz-plugins/explorer",
-      "resolved": "/Users/kingen/code/quartz-plugins/explorer",
-      "commit": "local",
-      "installedAt": "2026-12-31T03:26:03.888Z"
+      "source": "github:xurenda/explorer#feat/show-file-count",
+      "resolved": "https://github.com/xurenda/explorer.git",
+      "commit": "72bc513c23511a7152b37fc2e4469f6e21be3bcb",
+      "ref": "feat/show-file-count",
+      "installedAt": "2026-12-31T09:37:26.997Z"
     },
     "explorer-overrides": {
       "source": "./plugins/explorer-overrides",
@@ -21,16 +22,18 @@
       "installedAt": "2026-12-31T03:55:03.757Z"
     },
     "obsidian-flavored-markdown": {
-      "source": "../quartz-plugins/obsidian-flavored-markdown",
-      "resolved": "/Users/kingen/code/quartz-plugins/obsidian-flavored-markdown",
-      "commit": "local",
-      "installedAt": "2026-12-31T03:26:03.887Z"
+      "source": "github:xurenda/obsidian-flavored-markdown#feat/pdf-embed-page-style",
+      "resolved": "https://github.com/xurenda/obsidian-flavored-markdown.git",
+      "commit": "614e17c8762108166788e0f39fffdf6ca48358ce",
+      "ref": "feat/pdf-embed-page-style",
+      "installedAt": "2026-12-31T09:37:27.199Z"
     },
     "og-image": {
-      "source": "../quartz-plugins/og-image",
-      "resolved": "/Users/kingen/code/quartz-plugins/og-image",
-      "commit": "local",
-      "installedAt": "2026-12-31T03:26:03.888Z"
+      "source": "github:xurenda/og-image#feat/cjk-og-fonts",
+      "resolved": "https://github.com/xurenda/og-image.git",
+      "commit": "5d0c26a138c2f0ed36d9409447caf2e71435f475",
+      "ref": "feat/cjk-og-fonts",
+      "installedAt": "2026-12-31T09:39:12.623Z"
     }
   }
 }

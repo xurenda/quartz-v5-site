@@ -13,7 +13,7 @@
 | `/Users/kingen/code/quartz-v5-site` | Quartz v5 站点，后续主战场 | 分支 `v5`，基于官方 Quartz 5.6.0 |
 | `/Users/kingen/code/xurenda.github.io` | 仍在运行的 Quartz v4 站点 | 分支 `main`，对应 https://xurenda.github.io/ |
 | `/Users/kingen/code/my-notes` | Obsidian 笔记库 | `content` 以 git submodule 引用 https://github.com/xurenda/my-notes |
-| `/Users/kingen/code/quartz-plugins/*` | 三个本地插件 fork | 等上游合并 PR 后再切回官方包 |
+| `/Users/kingen/code/quartz-plugins/*` | 三个本地插件 fork | 站点配置指向 GitHub fork 分支，方便 Cloudflare 构建；上游 PR 合并后再切回官方包 |
 
 v5 仓库当前远程：
 
@@ -63,7 +63,7 @@ Quartz 5 的官方做法是：
 
 ## 配置怎么写
 
-`quartz.config.yaml` 只保留站点差异。插件按名字匹配：`../quartz-plugins/explorer` 会替换默认的 `@quartz-community/explorer`，不会装两份。
+`quartz.config.yaml` 只保留站点差异。插件按名字匹配：`github:xurenda/explorer#feat/show-file-count` 会替换默认的 `@quartz-community/explorer`，不会装两份。
 
 写配置时：
 
@@ -92,9 +92,9 @@ Quartz 5 的官方做法是：
 | 旧站 Explorer / 列表页外观、标题色、日期不折行 | `quartz/styles/custom.scss` | 主题 CSS 在 `@layer quartz-base` 且带 `!important`，普通覆盖可能不够 |
 | 主题 `!important` 盖不住的 Explorer 内边距 | `plugins/explorer-overrides` 在主题之后再输出一层 CSS | 这是本地插件，不要改主题包 |
 | Explorer 悬浮滚动条、文件夹列表补日期 / 斜杠 / 「项」 | `plugins/explorer-overrides/overlay-scroll.js` | 这是对上游插件缺口的页面修补 |
-| Explorer 文件数 | 本地 fork `quartz-plugins/explorer`，PR [quartz-community/explorer#65](https://github.com/quartz-community/explorer/pull/65) | 合并后改回 `@quartz-community/explorer`，并打开 `showFileCount` |
-| PDF 指定页码和样式 | 本地 fork `quartz-plugins/obsidian-flavored-markdown`，PR [quartz-community/obsidian-flavored-markdown#75](https://github.com/quartz-community/obsidian-flavored-markdown/pull/75) | 合并后改回官方包 |
-| OG 图中文字体 | 本地 fork `quartz-plugins/og-image`，PR [quartz-community/og-image#30](https://github.com/quartz-community/og-image/pull/30) | 合并后改回官方包 |
+| Explorer 文件数 | GitHub fork `github:xurenda/explorer#feat/show-file-count`，PR [quartz-community/explorer#65](https://github.com/quartz-community/explorer/pull/65) | 合并后改回 `@quartz-community/explorer`，并打开 `showFileCount` |
+| PDF 指定页码和样式 | GitHub fork `github:xurenda/obsidian-flavored-markdown#feat/pdf-embed-page-style`，PR [quartz-community/obsidian-flavored-markdown#75](https://github.com/quartz-community/obsidian-flavored-markdown/pull/75) | 合并后改回官方包 |
+| OG 图中文字体 | GitHub fork `github:xurenda/og-image#feat/cjk-og-fonts`，PR [quartz-community/og-image#30](https://github.com/quartz-community/og-image/pull/30) | 合并后改回官方包 |
 
 `overlay-scroll.js` 里这些逻辑，上游一旦原生支持就删掉对应修补：
 
@@ -138,11 +138,12 @@ npx quartz plugin install --latest
 1. 冲突优先看 `quartz.ts` 和 `quartz/styles/custom.scss`。`quartz.lock.json` 的冲突官方会先备份再恢复。
 2. `quartz.config.yaml` 仍是 `extends: default`，没有被换成完整默认配置。
 3. `content` 仍是 `my-notes` submodule。升级后执行 `git submodule update --init --recursive`。不要把笔记文件直接提交进本站仓库。
-4. 本地插件目录还在：
-   - `../quartz-plugins/explorer`
-   - `../quartz-plugins/obsidian-flavored-markdown`
-   - `../quartz-plugins/og-image`
+4. 插件来源仍可用：
+   - `github:xurenda/explorer#feat/show-file-count`
+   - `github:xurenda/obsidian-flavored-markdown#feat/pdf-embed-page-style`
+   - `github:xurenda/og-image#feat/cjk-og-fonts`
    - `./plugins/explorer-overrides`
+   本地 fork 目录仍在 `../quartz-plugins/`，改完后先推到对应分支，再执行 `npx quartz plugin install --latest`。
 5. 跑预览，核对 Explorer、文件夹页、标签页、PDF 嵌入、标题颜色。
 
 本地预览：
@@ -163,10 +164,16 @@ CHOKIDAR_USEPOLLING=true npx quartz build --serve
 - `origin`：官方 `quartz-community/*`
 - `fork`：`xurenda/*`
 
-在对应 PR 合并前，v5 站点继续用本地路径。合并后：
+在对应 PR 合并前，v5 站点用 GitHub fork 分支，这样 Cloudflare 云端构建也能装到这些插件。本地改 fork 后：
+
+1. 在 `/Users/kingen/code/quartz-plugins/<name>` 提交并推到 `fork` 的功能分支
+2. 在站点仓库执行 `npx quartz plugin install --latest`
+3. 提交更新后的 `quartz.lock.json`
+
+合并后：
 
 1. 把 `quartz.config.yaml` 的 `source` 改回 `@quartz-community/...`
-2. 删掉不再需要的本地路径依赖
+2. 删掉不再需要的 GitHub fork 依赖
 3. 执行 `npx quartz plugin install`
 4. 确认功能还在，再考虑删除本地 fork 依赖
 

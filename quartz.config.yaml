@@ -30,7 +30,8 @@ configuration:
     rssSlug: rss
 plugins:
   # Obsidian template
-  - source: ../quartz-plugins/obsidian-flavored-markdown
+  # Forks are on GitHub so Cloudflare can clone them. Local copies live in ../quartz-plugins.
+  - source: github:xurenda/obsidian-flavored-markdown#feat/pdf-embed-page-style
     options:
       comments: true
       highlight: true
@@ -67,7 +68,7 @@ plugins:
       prefixTags: false
   - source: "@quartz-community/tag-list"
     enabled: true
-  - source: ../quartz-plugins/explorer
+  - source: github:xurenda/explorer#feat/show-file-count
     options:
       title: 全部文章
       useSavedState: false
@@ -75,7 +76,7 @@ plugins:
       sort:
         - folder
         - name
-  - source: ../quartz-plugins/og-image
+  - source: github:xurenda/og-image#feat/cjk-og-fonts
   - source: "@quartz-community/graph"
     layout:
       position: right

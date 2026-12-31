@@ -1,0 +1,4 @@
+[submodule "content"]
+	path = content
+	url = git@github.com:xurenda/my-notes.git
+	branch = main

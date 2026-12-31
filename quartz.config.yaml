@@ -30,7 +30,7 @@ configuration:
     rssSlug: rss
 plugins:
   # Obsidian template
-  - source: "@quartz-community/obsidian-flavored-markdown"
+  - source: ../quartz-plugins/obsidian-flavored-markdown
     options:
       comments: true
       highlight: true
@@ -61,9 +61,11 @@ plugins:
       defaultDateType: created
   - source: "@quartz-community/tag-list"
     enabled: true
-  - source: "@quartz-community/explorer"
+  - source: ../quartz-plugins/explorer
     options:
       useSavedState: false
+      showFileCount: true
+  - source: ../quartz-plugins/og-image
   - source: "@quartz-community/graph"
     layout:
       position: right

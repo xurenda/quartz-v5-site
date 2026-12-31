@@ -7,6 +7,24 @@
       "integrity": "sha512-cDk5zfpnPahjJrmR7w83i7XLzPVHeveGIcYeGGVnR19Vp0P82hptdz5rJmZ7Ja+FhNWXj8Zu46h2JrFp8YYFjQ==",
       "resolved": "https://registry.npmjs.org/@quartz-community/obsidian-plugin-excalidraw/-/obsidian-plugin-excalidraw-1.2.3.tgz",
       "installedAt": "2026-12-31T03:00:55.518Z"
+    },
+    "explorer": {
+      "source": "../quartz-plugins/explorer",
+      "resolved": "/Users/kingen/code/quartz-plugins/explorer",
+      "commit": "local",
+      "installedAt": "2026-12-31T03:26:03.888Z"
+    },
+    "obsidian-flavored-markdown": {
+      "source": "../quartz-plugins/obsidian-flavored-markdown",
+      "resolved": "/Users/kingen/code/quartz-plugins/obsidian-flavored-markdown",
+      "commit": "local",
+      "installedAt": "2026-12-31T03:26:03.887Z"
+    },
+    "og-image": {
+      "source": "../quartz-plugins/og-image",
+      "resolved": "/Users/kingen/code/quartz-plugins/og-image",
+      "commit": "local",
+      "installedAt": "2026-12-31T03:26:03.888Z"
     }
   }
 }

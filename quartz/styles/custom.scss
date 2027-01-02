@@ -56,8 +56,13 @@
     }
   }
 
-  .explorer-content {
-    position: relative;
+  // Overlay scrollbar host. Must NOT apply on mobile: explorer's drawer uses
+  // position:fixed at max-width 800px; relative would keep a 100dvh invisible
+  // panel in normal flow and clip filenames inside the narrow sidebar.
+  @media not all and (max-width: 800px) {
+    .explorer-content {
+      position: relative; /* mobile-drawer: keep fixed */
+    }
   }
 
   .explorer-ul.nav-files-container {
@@ -199,7 +204,12 @@
 
     &.active {
       opacity: 1;
-      color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 600;
+      background-color: color-mix(in srgb, var(--secondary) 14%, transparent);
+      border-radius: 4px;
+      padding-inline: 0.25rem;
+      margin-inline: -0.25rem;
     }
   }
 }
@@ -262,4 +272,76 @@
   --darkgray: #d4d4d4;
   --gray: #646464;
   --lightgray: #393639;
+}
+
+
+/* quartz-audit-fixes */
+
+// 手机搜索：限制摘要行数，避免第一条占满结果框
+@media all and (max-width: 800px) {
+  .search .search-layout > .results-container .result-card > p.card-description,
+  .search .result-card > p.card-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+}
+
+// 属性面板：插件自带 i18n 只有 en-US，中文界面用样式替换
+.note-properties-title.metadata-properties-title {
+  font-size: 0;
+}
+.note-properties-title.metadata-properties-title::after {
+  content: "属性";
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.metadata-property[data-property-key="description"] .metadata-property-key-input,
+.metadata-property[data-property-key="tags"] .metadata-property-key-input,
+.metadata-property[data-property-key="aliases"] .metadata-property-key-input,
+.metadata-property[data-property-key="cssclasses"] .metadata-property-key-input,
+.metadata-property[data-property-key="permalink"] .metadata-property-key-input {
+  font-size: 0;
+}
+.metadata-property[data-property-key="description"] .metadata-property-key-input::after {
+  content: "描述";
+  font-size: 0.9rem;
+}
+.metadata-property[data-property-key="tags"] .metadata-property-key-input::after {
+  content: "标签";
+  font-size: 0.9rem;
+}
+.metadata-property[data-property-key="aliases"] .metadata-property-key-input::after {
+  content: "别名";
+  font-size: 0.9rem;
+}
+.metadata-property[data-property-key="cssclasses"] .metadata-property-key-input::after {
+  content: "CSS 类";
+  font-size: 0.9rem;
+}
+.metadata-property[data-property-key="permalink"] .metadata-property-key-input::after {
+  content: "永久链接";
+  font-size: 0.9rem;
+}
+
+// 正文上方的折叠目录（legacy TOC）在窄屏下更易用
+details.toc {
+  margin: 0.75rem 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+}
+details.toc summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+// mobile-toc-above-body: 正文上方的折叠目录只在非桌面宽度显示；桌面继续用右侧目录。
+@media #{$desktop} {
+  details.toc {
+    display: none;
+  }
 }

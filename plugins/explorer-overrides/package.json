@@ -4,7 +4,8 @@
   "description": "Load explorer style resets after the Obsidian theme stylesheet.",
   "type": "module",
   "exports": {
-    ".": "./dist/index.js"
+    ".": "./dist/index.js",
+    "./components": "./dist/components.js"
   },
   "quartz": {
     "name": "explorer-overrides",
@@ -13,6 +14,13 @@
     "version": "1.0.0",
     "quartzVersion": ">=5.0.0",
     "defaultOrder": 90,
-    "defaultEnabled": true
+    "defaultEnabled": true,
+    "components": {
+      "MobileTableOfContents": {
+        "displayName": "Mobile Table of Contents",
+        "defaultPosition": "beforeBody",
+        "defaultPriority": 40
+      }
+    }
   }
 }

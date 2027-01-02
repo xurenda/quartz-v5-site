@@ -17,7 +17,11 @@ configuration:
     - .github
     - .trash
     - README.md
-    - Extra
+    # Keep Extra/assets (homepage 1.webp / 2.webp). Ignore the rest of Extra.
+    - Extra/fonts
+    - Extra/Template
+    - Extra/Excalidraw
+    - Extra/commit
   publishAssets: referenced
   links:
     markdownLinkResolution: shortest
@@ -77,6 +81,9 @@ plugins:
         - folder
         - name
   - source: github:xurenda/og-image#feat/cjk-og-fonts
+  - source: "@quartz-community/breadcrumbs"
+    options:
+      rootName: 首页
   - source: "@quartz-community/graph"
     layout:
       position: right
@@ -97,6 +104,10 @@ plugins:
   # This local plugin emits the reset stylesheet after the theme.
   - source: ./plugins/explorer-overrides
     enabled: true
+    # 窄屏正文上方的目录，默认收起。桌面沿用默认的右侧目录。
+    layout:
+      position: beforeBody
+      priority: 40
   - source: "@quartz-community/footer"
     options:
       links:
@@ -110,9 +121,11 @@ layout:
         afterBody: []
     folder:
       exclude:
+        - reader-mode
         - graph
         - backlinks
     tag:
       exclude:
+        - reader-mode
         - graph
         - backlinks

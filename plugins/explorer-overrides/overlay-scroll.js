@@ -195,3 +195,23 @@
     decorateFolderListing()
   })
 })()
+
+;
+// site-copy-fix-tag-index: tag-page bundles zh-CN copy that says tags on the tag index.
+// Re-run /workspace/quartz-audit/patch-tagpage-i18n.py after npm i for SSR HTML.
+(() => {
+  const fix = () => {
+    const re = /显示前(\d+)个标签。/g
+    const walk = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const v = node.nodeValue
+        if (v && /显示前\d+个标签。/.test(v)) node.nodeValue = v.replace(re, '显示前 $1 篇。')
+        return
+      }
+      for (const child of node.childNodes || []) walk(child)
+    }
+    if (document.body) walk(document.body)
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix)
+  else fix()
+})()

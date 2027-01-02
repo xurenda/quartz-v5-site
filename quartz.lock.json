@@ -24,7 +24,7 @@
     "obsidian-flavored-markdown": {
       "source": "github:xurenda/obsidian-flavored-markdown#feat/pdf-embed-page-style",
       "resolved": "https://github.com/xurenda/obsidian-flavored-markdown.git",
-      "commit": "614e17c8762108166788e0f39fffdf6ca48358ce",
+      "commit": "c5855d2452fdc06faf9fd0ce5e1ad6b54706e6e9",
       "ref": "feat/pdf-embed-page-style",
       "installedAt": "2026-12-31T09:37:27.199Z"
     },
